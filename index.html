@@ -34,11 +34,20 @@
       font-variant-numeric: tabular-nums;   /* 数字の幅をそろえて、変わるときにずれないようにする */
       pointer-events: none;
     }
+    #loading .bar {
+      width: 160px; height: 2px;          /* 太さ (以前は2px) */
+      margin: 14px auto 0;
+      background: #333;
+    }
+    #loading .bar > div {
+      width: 0%; height: 100%;
+      background: #ddd;
+    }
   </style>
 </head>
 <body>
   <canvas id="unity-canvas" tabindex="-1"></canvas>
-  <div id="loading">0%</div>
+  <div id="loading"><span id="loading-num">0%</span><div class="bar"><div id="loading-fill"></div></div></div>
 
   <!-- Build フォルダの中に置いた場合は、下の BUILD を "Build/" にする。直下に置いた場合は "" のまま -->
   <script>
@@ -60,7 +69,8 @@
         // matchWebGLToCanvasSize: false, // 描画の解像度とキャンバスの大きさを別々に決めたいときに外す
         // devicePixelRatio: 1,           // 高解像度の画面で、描画を軽くしたいときに外す (1にすると軽くなる)
       }, function (progress) {
-        document.getElementById("loading").textContent = Math.floor(progress * 100) + "%";
+        document.getElementById("loading-num").textContent = Math.floor(progress * 100) + "%";
+        document.getElementById("loading-fill").style.width = (progress * 100) + "%";
       }).then(function () {
         document.getElementById("loading").style.display = "none";
       }).catch(function (message) {
